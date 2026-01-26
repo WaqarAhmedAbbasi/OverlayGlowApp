@@ -13,12 +13,14 @@ namespace OverlayGlowApp
         public MainWindow()
         {
             InitializeComponent();
+            Loaded += MainWindow_Loaded;
             var vm = new OverlayViewModel();
             DataContext = vm;
 
             vm.RequestGlowReplay += ReplayGlow;
             vm.RequestGlowStop += StopGlow;
-            vm.StartGlow();
+            vm.RequestGlowStop += StartGlow;
+            
         }
 
         private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
